@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>반도체 3D 미니팹 견학</title>
+<meta name="description" content="웨이퍼 제조부터 최종 테스트까지, 반도체 공정 15곳을 3D로 견학하는 수업 자료">
+<meta property="og:title" content="반도체 3D 미니팹 견학">
+<meta property="og:description" content="웨이퍼 제조부터 최종 테스트까지, 반도체 공정 15곳을 3D로 견학하는 수업 자료">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kgh-dac.github.io/lecture-minifab/">
+<meta property="og:image" content="https://kgh-dac.github.io/lecture-minifab/img/og.jpg">
+<link rel="icon" href="img/logo.png">
+<style>
+:root{color-scheme:light;--ink:#172733;--sub:#4a5c6a;--line:#d3dce3;--blue:#0b63ad;--prep:#3f7d68;--front:#2a649f;--test:#6d4ba0;--back:#99611c;--photo:#ffd98a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid #f0a020;outline-offset:3px}
+.org{display:flex;align-items:center;gap:.9rem;padding:.4rem 18px;border-bottom:1px solid var(--line)}
+.org img{height:56px;width:auto;flex:none}
+.org-dept{font-size:1.15rem;font-weight:600;letter-spacing:.04em}
+.band{padding:clamp(36px,5vw,72px) max(18px,calc((100vw - 1180px)/2))}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.18;letter-spacing:-.03em;margin:0 0 14px}
+h2{font-size:clamp(25px,3vw,34px);line-height:1.25;letter-spacing:-.025em;margin:0 0 10px}
+h3{font-size:20px;margin:0 0 4px}
+p{margin:0;max-width:44em}
+.hero{padding-bottom:0;text-align:center}
+.hero p{margin:0 auto;color:var(--sub);font-size:18.5px}
+.go{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px 0 30px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:8px 24px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--blue);color:var(--blue);background:#fff}
+.btn:hover{background:#e6f0f9}
+.btn.main{background:var(--blue);color:#fff}
+.btn.main:hover{background:#084f8b}
+.fab{display:block;background:#d3dfe6}
+.fab img{width:100%;max-width:1440px;margin:auto}
+.route{display:grid;gap:26px;margin-top:26px}
+.zone h3{color:var(--z)}
+.zone h3 small{font-weight:400;color:var(--sub);font-size:15px;margin-left:8px}
+.zone ol{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}
+.zone a{display:flex;gap:10px;align-items:center;min-height:56px;padding:8px 14px 8px 8px;border-radius:10px;background:color-mix(in srgb,var(--z) 9%,#fff);color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;line-height:1.3;height:100%}
+.zone a:hover{background:color-mix(in srgb,var(--z) 20%,#fff)}
+.zone b{flex:none;width:38px;height:38px;border-radius:8px;display:grid;place-items:center;background:var(--z);color:#fff}
+.see{background:#fff3d6}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+figure{margin:0}
+.shots img{border-radius:10px;border:1px solid #d9c592}
+figcaption{padding-top:12px;font-size:16px}
+figcaption b{display:block;font-size:19px}
+table{border-collapse:collapse;width:100%;margin-top:22px}
+th,td{text-align:left;vertical-align:top;padding:11px 12px 11px 0;border-bottom:1px solid var(--line)}
+thead th{color:var(--sub);font-size:15px;border-bottom:2px solid var(--ink)}
+td:first-child{white-space:nowrap;font-weight:700}
+.dl{background:#17364f;color:#fff}
+.dl p{color:#d3e1ec}
+.dl ul{list-style:none;padding:0;margin:24px 0 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}
+.dl li a{display:block;height:100%;background:#fff;color:var(--ink);border-radius:10px;padding:16px 18px;text-decoration:none}
+.dl li a:hover{background:#e3eff9}
+.dl li b{display:block;font-size:18px;color:var(--blue)}
+.dl li span{font-size:15.5px;color:var(--sub)}
+.dl a:not(li a){color:#a9d3f7}
+.use{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:40px;align-items:start}
+.use ul{margin:12px 0 0;padding-left:1.2em;max-width:44em}
+.use li{margin:7px 0}
+.qr{text-align:center;font-size:15px;color:var(--sub)}
+footer{border-top:1px solid var(--line);padding:22px max(18px,calc((100vw - 1180px)/2));font-size:15px;color:var(--sub)}
+@media (max-width:820px){.shots{grid-template-columns:minmax(0,1fr);max-width:560px}.use{grid-template-columns:minmax(0,1fr)}.qr{display:none}}
+@media (max-width:640px){.org img{height:44px}.org-dept{font-size:.95rem}body{font-size:16px}.hero{text-align:left}.go{justify-content:flex-start}.zone ol{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.zone a{font-size:15px;padding-right:8px}.zone b{width:32px;height:32px}td,th{font-size:15px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="org">
+  <img src="img/logo.png" alt="한국폴리텍대학 광주캠퍼스 로고" width="262" height="240">
+  <span class="org-dept">Dept. Mechanical System</span>
+</div>
+
+<header class="band hero">
+  <h1>반도체 공장을 공정 순서대로 견학하는 3D 미니팹</h1>
+  <p>웨이퍼가 만들어져 완성된 칩으로 나갈 때까지 15곳을 둘러보며, 장비가 하는 일과 그곳에서 일하는 데 필요한 능력을 배웁니다.</p>
+  <div class="go">
+    <a class="btn main" href="minifab-tour.html">3D 견학 시작</a>
+    <a class="btn" href="minifab-tour.html" download="minifab-tour.html">인터넷 없이 쓸 파일 받기</a>
+  </div>
+</header>
+<a class="fab" href="minifab-tour.html"><img src="img/overview.jpg" width="1440" height="596" alt="15개 공정이 세 줄로 놓인 3D 미니팹 전체 모습. 누르면 견학을 시작합니다."></a>
+
+<main>
+<section class="band">
+  <h2>보고 싶은 공정으로 바로 가기</h2>
+  <p>03~08은 층마다 필요한 공정을 골라 되풀이하는 구간입니다.</p>
+  <div class="route">
+    <div class="zone" style="--z:var(--prep)"><h3>입장</h3><ol>
+      <li><a href="minifab-tour.html#station=00-gowning"><b>00</b>방진복과 클린룸</a></li></ol></div>
+    <div class="zone" style="--z:var(--front)"><h3>전공정<small>웨이퍼 위에 회로를 만듭니다</small></h3><ol>
+      <li><a href="minifab-tour.html#station=01-wafer"><b>01</b>웨이퍼 제조</a></li>
+      <li><a href="minifab-tour.html#station=02-oxidation"><b>02</b>산화</a></li>
+      <li><a href="minifab-tour.html#station=03-photo"><b>03</b>포토</a></li>
+      <li><a href="minifab-tour.html#station=04-etch"><b>04</b>식각</a></li>
+      <li><a href="minifab-tour.html#station=05-implant"><b>05</b>이온주입</a></li>
+      <li><a href="minifab-tour.html#station=06-deposition"><b>06</b>박막 증착</a></li>
+      <li><a href="minifab-tour.html#station=07-cmp"><b>07</b>CMP 평탄화</a></li>
+      <li><a href="minifab-tour.html#station=08-metal"><b>08</b>금속 배선</a></li></ol></div>
+    <div class="zone" style="--z:var(--test)"><h3>웨이퍼 테스트<small>자르기 전에 칩마다 검사합니다</small></h3><ol>
+      <li><a href="minifab-tour.html#station=09-eds"><b>09</b>웨이퍼 테스트(EDS)</a></li></ol></div>
+    <div class="zone" style="--z:var(--back)"><h3>후공정<small>칩을 잘라 패키지로 만듭니다</small></h3><ol>
+      <li><a href="minifab-tour.html#station=10-dicing"><b>10</b>백그라인딩과 다이싱</a></li>
+      <li><a href="minifab-tour.html#station=11-die-attach"><b>11</b>다이 본딩</a></li>
+      <li><a href="minifab-tour.html#station=12-interconnect"><b>12</b>와이어 본딩과 플립칩</a></li>
+      <li><a href="minifab-tour.html#station=13-molding"><b>13</b>몰딩과 패키지 마감</a></li></ol></div>
+    <div class="zone" style="--z:var(--test)"><h3>최종 테스트<small>합격한 제품만 내보냅니다</small></h3><ol>
+      <li><a href="minifab-tour.html#station=14-final-test"><b>14</b>최종 테스트와 출하</a></li></ol></div>
+  </div>
+</section>
+
+<section class="band see">
+  <h2>장비의 움직임과 웨이퍼의 변화를 함께 봅니다</h2>
+  <p>각 공정에는 작업 순서, 장비, 직무, 퀴즈 설명이 있습니다. 장비를 누르면 가까이 다가가 안쪽을 볼 수 있습니다.</p>
+  <div class="shots">
+    <figure><img src="img/photo.jpg" width="1044" height="676" loading="lazy" alt="포토 공정의 트랙, 노광기, 선폭 측정 장비와 빛을 받는 감광액 단면"><figcaption><b>장비가 일하는 모습</b>노광기가 빛을 비추면 아래 단면에서 빛을 받은 감광액이 나타납니다.</figcaption></figure>
+    <figure><img src="img/metal.jpg" width="1044" height="676" loading="lazy" alt="금속 배선 공정의 장비와 구리 배선 단면"><figcaption><b>층이 쌓이는 단면</b>같은 웨이퍼의 단면이 공정마다 이어지며 바뀝니다.</figcaption></figure>
+    <figure><img src="img/eds.jpg" width="1044" height="676" loading="lazy" alt="웨이퍼 테스트 장비와 수율을 보여 주는 웨이퍼 맵"><figcaption><b>검사와 수율</b>웨이퍼 맵에서 양품을 세고 수율을 계산합니다.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band">
+  <h2>50분씩 6차시로 수업합니다</h2>
+  <p>전문대·대학생과 직업훈련생을 대상으로, 모둠마다 노트북 한 대를 쓰는 수업입니다. 공정마다 예측하고, 관찰하고, 설명합니다.</p>
+  <table>
+    <thead><tr><th>차시</th><th>주제</th><th>견학하는 곳</th></tr></thead>
+    <tbody>
+      <tr><td>1차시</td><td>깨끗한 방, 깨끗한 판</td><td>00 클린룸, 01 웨이퍼 제조, 02 산화</td></tr>
+      <tr><td>2차시</td><td>무늬를 그리고 새기기</td><td>03 포토, 04 식각</td></tr>
+      <tr><td>3차시</td><td>성질을 바꾸고 막을 쌓기</td><td>05 이온주입, 06 박막 증착</td></tr>
+      <tr><td>4차시</td><td>평평하게, 연결하고, 검사하기</td><td>07 CMP 평탄화, 08 금속 배선, 09 웨이퍼 테스트</td></tr>
+      <tr><td>5차시</td><td>칩에서 패키지로</td><td>10 다이싱, 11 다이 본딩, 12 와이어 본딩과 플립칩, 13 몰딩</td></tr>
+      <tr><td>6차시</td><td>최종 관문과 나의 길</td><td>14 최종 테스트, 불량 분석, 투어 가이드 발표</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="band dl" id="files">
+  <h2>수업 자료 받기</h2>
+  <p>Word 문서라서 수업에 맞게 고쳐 쓸 수 있습니다.</p>
+  <ul>
+    <li><a href="files/minifab-lesson-plan.docx" download="미니팹_교안_1-6차시.docx"><b>교안</b><span>단원 개요와 1~6차시 과정안</span></a></li>
+    <li><a href="files/minifab-passport.docx" download="미니팹_팹투어여권.docx"><b>팹 투어 여권</b><span>공정마다 관찰을 기록하는 학생 활동지</span></a></li>
+    <li><a href="files/minifab-assessment.docx" download="미니팹_평가지_학생용.docx"><b>평가지</b><span>형성평가 문항, 수행평가 과제와 채점 기준</span></a></li>
+  </ul>
+  <p>평가 정답, 교사용 안내서, 불량 분석 카드는 학생도 볼 수 있는 이 페이지에 올리지 않았습니다.</p>
+</section>
+
+<section class="band use">
+  <div>
+    <h2>쓰기 전에 알아 두세요</h2>
+    <ul>
+      <li>PC의 Chrome이나 Edge를 권합니다. 휴대전화에서도 열리지만 화면이 좁아 일부 기능이 보이지 않습니다.</li>
+      <li>아래쪽 <b>이전·다음</b> 버튼이나 키보드 ←·→로 이동하고, Space로 멈춥니다.</li>
+      <li>방문과 퀴즈 기록은 쓰는 컴퓨터의 브라우저에만 남습니다.</li>
+      <li>장비 모양, 크기 비율, 검사 결과는 이해를 돕는 예시이며 실제와 다릅니다.</li>
+      <li>안전 설명은 개요입니다. 실제 약품과 장비는 해당 사업장의 안전 절차와 물질안전보건자료(MSDS)를 따르세요.</li>
+    </ul>
+  </div>
+  <div class="qr"><img src="img/qr.png" alt="이 페이지 주소 QR코드" width="200" height="200">휴대전화로 열기</div>
+</section>
+</main>
+<footer>한국폴리텍대학 광주캠퍼스 Dept. Mechanical System · <a href="https://github.com/kgh-DaC/lecture-minifab">GitHub 저장소</a></footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+node_modules/
+_workspace/
+tour/dist/
+
+# 정답이 들어 있는 교사용 자료: 공개 저장소에 올리지 않는다
+lesson/03_assessment.md
+lesson/04_teacher_guide.md
+lesson/export/

@@ -1,0 +1,20 @@
+{
+  "title": "반도체 미니팹 투어",
+  "stations": [
+    { "id": "00-gowning", "name": "입장: 방진복과 클린룸", "stage": "prep", "loop": false, "scope": "클린룸이 필요한 이유, 방진복, 에어샤워, 출입 수칙" },
+    { "id": "01-wafer", "name": "웨이퍼 제조", "stage": "front", "loop": false, "scope": "잉곳 성장, 절단, 연마, 세정" },
+    { "id": "02-oxidation", "name": "산화", "stage": "front", "loop": false, "scope": "열산화막의 역할, 건식·습식 산화, 확산로" },
+    { "id": "03-photo", "name": "포토", "stage": "front", "loop": true, "scope": "감광액 도포, 노광, 현상, 패턴 검사" },
+    { "id": "04-etch", "name": "식각", "stage": "front", "loop": true, "scope": "건식·습식 식각, 감광액 제거, 세정" },
+    { "id": "05-implant", "name": "이온주입", "stage": "front", "loop": true, "scope": "불순물 주입, 열처리, 전기적 성질 변화" },
+    { "id": "06-deposition", "name": "박막 증착", "stage": "front", "loop": true, "scope": "CVD, PVD, ALD의 차이와 막 두께 계측" },
+    { "id": "07-cmp", "name": "CMP 평탄화", "stage": "front", "loop": true, "scope": "화학·기계적 연마, 평탄화가 필요한 이유, 후세정" },
+    { "id": "08-metal", "name": "금속 배선", "stage": "front", "loop": true, "scope": "소자를 잇는 다층 배선, 알루미늄·구리 배선 방식" },
+    { "id": "09-eds", "name": "웨이퍼 테스트(EDS)", "stage": "test", "loop": false, "scope": "프로브 검사, 양품·불량 판정, 수율" },
+    { "id": "10-dicing", "name": "백그라인딩과 다이싱", "stage": "back", "loop": false, "scope": "웨이퍼 뒷면 연삭, 칩 단위 절단" },
+    { "id": "11-die-attach", "name": "다이 본딩", "stage": "back", "loop": false, "scope": "양품 칩을 집어 기판에 붙이기" },
+    { "id": "12-interconnect", "name": "와이어 본딩과 플립칩", "stage": "back", "loop": false, "scope": "칩과 기판의 전기적 연결, 두 방식의 차이" },
+    { "id": "13-molding", "name": "몰딩과 패키지 마감", "stage": "back", "loop": false, "scope": "수지 밀봉, 마킹, 솔더볼 부착, 패키지 절단" },
+    { "id": "14-final-test", "name": "최종 테스트와 출하", "stage": "test", "loop": false, "scope": "패키지 전기 검사, 번인, 외관 검사, 출하" }
+  ]
+}
