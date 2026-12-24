@@ -3,16 +3,16 @@
 **한국폴리텍대학 광주캠퍼스 기계시스템과** 수업용 자료입니다.
 3D로 만든 작은 반도체 공장을 공정 순서대로 견학하면서, 각 공정에서 **어떤 장비가 무슨 일을 하는지**와 **그곳에서 일하려면 어떤 능력이 필요한지**를 배웁니다.
 
-[![15개 공정이 놓인 3D 미니팹 전체 모습](docs/img/overview.jpg)](https://kgh-dac.github.io/lecture-minifab/)
+[![15개 공정이 놓인 3D 미니팹 전체 모습](docs/img/overview.jpg)](https://kgh-dac.github.io/minifab/)
 
 ## 바로 사용하기
 
 | 웹에서 열기 | 휴대전화로 열기 |
 | --- | --- |
-| <https://kgh-dac.github.io/lecture-minifab/> | <img src="docs/img/qr.png" width="140" alt="3D 견학 QR코드"> |
+| <https://kgh-dac.github.io/minifab/> | <img src="docs/img/qr.png" width="140" alt="3D 견학 QR코드"> |
 
 - PC의 Chrome이나 Edge를 권합니다. 휴대전화에서도 열리지만 화면이 좁아 일부 기능이 보이지 않습니다.
-- **인터넷 없이 쓰기:** [minifab-tour.html](https://github.com/kgh-DaC/lecture-minifab/raw/main/docs/minifab-tour.html) 파일 하나를 내려받아 두 번 누르면 열립니다. 설치할 것은 없습니다.
+- **인터넷 없이 쓰기:** [minifab-tour.html](https://github.com/kgh-DaC/minifab/raw/main/docs/minifab-tour.html) 파일 하나를 내려받아 두 번 누르면 열립니다. 설치할 것은 없습니다.
 
 ## 견학하는 곳
 
@@ -45,9 +45,9 @@
 
 | 자료 | Word | 원문 |
 | --- | --- | --- |
-| 단원 개요와 1~6차시 교안 | [내려받기](https://github.com/kgh-DaC/lecture-minifab/raw/main/docs/files/minifab-lesson-plan.docx) | [lesson/](lesson/) |
-| 팹 투어 여권(학생 활동지) | [내려받기](https://github.com/kgh-DaC/lecture-minifab/raw/main/docs/files/minifab-passport.docx) | [02_worksheet.md](lesson/02_worksheet.md) |
-| 학생용 평가지 | [내려받기](https://github.com/kgh-DaC/lecture-minifab/raw/main/docs/files/minifab-assessment.docx) | - |
+| 단원 개요와 1~6차시 교안 | [내려받기](https://github.com/kgh-DaC/minifab/raw/main/docs/files/minifab-lesson-plan.docx) | [lesson/](lesson/) |
+| 팹 투어 여권(학생 활동지) | [내려받기](https://github.com/kgh-DaC/minifab/raw/main/docs/files/minifab-passport.docx) | [02_worksheet.md](lesson/02_worksheet.md) |
+| 학생용 평가지 | [내려받기](https://github.com/kgh-DaC/minifab/raw/main/docs/files/minifab-assessment.docx) | - |
 
 > 평가 정답과 해설, 교사용 안내서, 불량 분석 카드는 학생도 볼 수 있는 이 저장소에 **올리지 않았습니다**. 교안에서 가리키는 `03_assessment.md`와 `04_teacher_guide.md`가 여기에 해당합니다.
 
