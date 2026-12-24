@@ -5,10 +5,11 @@ import { execFileSync } from 'node:child_process'
 import { copyFileSync, existsSync, mkdirSync } from 'node:fs'
 execFileSync(process.execPath, ['.claude/skills/minifab-3d-build/scripts/build-single.mjs'], { stdio: 'inherit' })
 mkdirSync('docs/files', { recursive: true })
-const files = {
-  'tour/dist/minifab-tour.html': 'docs/minifab-tour.html',
-  'lesson/export/1_교안_단원개요와_1-6차시.docx': 'docs/files/minifab-lesson-plan.docx',
-  'lesson/export/2_학생용_팹투어여권.docx': 'docs/files/minifab-passport.docx',
-  'lesson/export/3_학생용_평가지.docx': 'docs/files/minifab-assessment.docx'
-}
-for (const [from, to] of Object.entries(files)) if (existsSync(from)) { copyFileSync(from, to); console.log('복사', to) } else console.log('건너뜀(없음)', from)
+const files = [
+  ['tour/dist/minifab-tour.html', 'docs/index.html'], // 공개 주소에서 바로 열리는 투어
+  ['tour/dist/minifab-tour.html', 'docs/minifab-tour.html'], // 내려받기용. 예전 주소로 들어와도 열린다
+  ['lesson/export/1_교안_단원개요와_1-6차시.docx', 'docs/files/minifab-lesson-plan.docx'],
+  ['lesson/export/2_학생용_팹투어여권.docx', 'docs/files/minifab-passport.docx'],
+  ['lesson/export/3_학생용_평가지.docx', 'docs/files/minifab-assessment.docx']
+]
+for (const [from, to] of files) if (existsSync(from)) { copyFileSync(from, to); console.log('복사', to) } else console.log('건너뜀(없음)', from)
