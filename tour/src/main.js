@@ -10,6 +10,7 @@ import { createSectionView } from './section/view.js'
 import { AFTER, startOf } from './section/handoff.js'
 import { progress } from './progress.js'
 import { $, h, createNav, createPanel, openMap } from './ui.js'
+import { createPhone } from './phone.js'
 
 const data = MINIFAB_DATA, list = data.map.stations, ids = list.map(s => s.id)
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -78,11 +79,13 @@ function snapshot(group, parent) {
 // ---------------- 단면과 작업 단계 ----------------
 const dock = $('#dock'), sectionCanvas = h('canvas', { role: 'img' }), section = createSectionView(sectionCanvas), insetCtx = sectionCanvas.getContext('2d')
 const dockTitle = h('b'), dockNote = h('span'), beatList = h('ol', { id: 'beats' })
-const playBtn = h('button', { cls: 'btn', onclick: () => { tl.playing = !tl.playing; syncPlay() } })
+const togglePlay = () => { tl.playing = !tl.playing; syncPlay() }
+const phone = createPhone({ move: d => moveStep(d), toggle: togglePlay })
+const playBtn = h('button', { cls: 'btn', onclick: togglePlay })
 const minBtn = h('button', { cls: 'btn', onclick: () => { dock.classList.toggle('min'); syncMin(); sizeSection() } })
-const syncPlay = () => { playBtn.textContent = tl.playing ? '❚❚ 멈춤' : '▶ 재생' }
+const syncPlay = () => { playBtn.textContent = tl.playing ? '❚❚ 멈춤' : '▶ 재생'; phone.playing(tl.playing) }
 const syncMin = () => { minBtn.textContent = dock.classList.contains('min') ? '펼치기' : '접기' }
-dock.append(h('div', { cls: 'head' }, dockTitle, dockNote, playBtn, minBtn), h('div', { cls: 'body' }, sectionCanvas), h('div', { cls: 'body' }, beatList))
+dock.append(h('div', { cls: 'head' }, h('div', { cls: 'cap' }, dockTitle, dockNote), playBtn, minBtn, phone.bigBtn()), h('div', { cls: 'body' }, sectionCanvas), h('div', { cls: 'body' }, beatList))
 const sizeSection = () => section.resize()
 
 let current = ids[0], mode = 'overview', selected = null, tl = createTimeline([{ step: 0, dur: 6 }], { paused: reduced }), inset = null, hasSection = false, beatEls = [], shownBeat = null, clock = 0
@@ -108,11 +111,12 @@ function loadDock(id) {
   dock.hidden = !(hasSection || inset)
   dockTitle.textContent = hasSection ? '웨이퍼 단면' : inset?.title ?? ''
   dockNote.textContent = hasSection ? '크기 비율은 실제와 다름' : inset?.note ?? ''
+  phone.cutName(hasSection ? '단면' : '확대')
   sectionCanvas.setAttribute('aria-label', hasSection ? `웨이퍼 단면. 전: ${st.waferBefore} 후: ${st.waferAfter}` : `${dockTitle.textContent}. ${dockNote.textContent}`)
   beatEls = items.map(([t, fn, n, parts]) => {
     const bar = h('i'), b = h('button', { onclick: fn ?? (() => step(parts[0])) }, n && h('em', {}, String(n)), t, bar)
     const subs = parts?.length > 1 ? parts.map((i, k) => h('button', { cls: 'sub', 'aria-label': `${t} ${n}-${k + 1}`, onclick: () => step(i) }, `${n}-${k + 1}`)) : []
-    return { b, bar, subs, parts, li: h('li', {}, b, ...subs) }
+    return { b, bar, subs, parts, t, n, li: h('li', {}, b, ...subs) }
   })
   beatList.replaceChildren(...beatEls.map(e => e.li))
   beatList.scrollTop = 0; shownBeat = null
@@ -125,10 +129,17 @@ function step(i) {
   tl.jump(i)
 }
 
+/** 휴대폰의 ‹ › 단추: 단계 목록의 단추를 차례로 누른 것과 같다. */
+function moveStep(d) {
+  const all = beatEls.flatMap(e => e.subs.length ? e.subs : [e.b]), at = all.findIndex(b => b.hasAttribute('aria-current'))
+  all[(at + d + all.length) % all.length]?.click()
+}
+
 // ---------------- 이동 ----------------
 const act = {
   go: id => goTo(id), focus: id => focus(id), unfocus: () => unfocus(), progress: () => refresh(),
-  step: n => { const i = tl.beats.findIndex(b => b.step === n); if (modules[current] && i >= 0) step(i) },
+  step: n => { const i = tl.beats.findIndex(b => b.step === n); if (modules[current] && i >= 0) { phone.picture(); step(i) } },
+  tab: t => phone.tab(t), textBtn: phone.textBtn, map: () => openMap(data, built, act),
   canFocus: (id, eq) => !!scenes[id]?.equipment[eq],
   prev: () => goTo(ids[Math.max(0, ids.indexOf(current) - 1)]),
   next: () => mode === 'overview' ? goTo(current) : goTo(ids[Math.min(ids.length - 1, ids.indexOf(current) + 1)])
@@ -169,6 +180,7 @@ function focus(eq) {
   const e = scenes[current]?.equipment[eq]
   if (!e) { panel.select(eq); return }
   selected = eq
+  phone.picture('3d')
   panel.select(eq)
   tl.only(e.beats)
   engine.mark(e.box)
@@ -214,7 +226,7 @@ const tools = h('div', { id: 'tools', role: 'group', 'aria-label': '시점 조�
   h('button', { title: '오른쪽으로 돌리기', 'aria-label': '오른쪽으로 돌리기', onclick: () => engine.nudge(0.35, 1) }, '↻'),
   h('button', { title: '가까이', 'aria-label': '가까이', onclick: () => engine.nudge(0, 0.8) }, '+'),
   h('button', { title: '멀리', 'aria-label': '멀리', onclick: () => engine.nudge(0, 1.25) }, '−'),
-  h('button', { cls: 'wide', onclick: () => engine.reset() }, '처음 시점'))
+  h('button', { cls: 'wide', onclick: () => engine.reset() }, '처음 시점'), phone.bigBtn())
 const startBtn = h('button', { cls: 'btn primary', onclick: () => goTo(current) })
 const intro = h('div', { id: 'intro' }, h('p', {}, h('b', {}, '초록 안내선'), '을 따라 공정 순서대로 둘러봅니다. 이름표를 누르면 그곳으로 바로 갑니다.'),
   h('ul', {}, Object.values(ZONES).map(z => h('li', { z: z.css }, h('span', { cls: 'mark' }, z.mark), z.name))), startBtn)
@@ -228,6 +240,7 @@ const walkUi = h('div', { id: 'walk' }, h('div', { id: 'pad' }, pad.map(([k, t, 
   h('p', {}, '방향키나 WASD로 걷고, 끌어서 둘러봅니다. 나가기: Esc'))
 const textView = h('div', { id: 'nogl' })
 host.append(where, tools, intro, walkUi)
+dock.after(phone.el)
 if (!engine) host.append(textView)
 function paintText() {
   const st = data.stations[current]
@@ -241,6 +254,7 @@ function refresh() {
   paintNav(current, over)
   const right = ids.reduce((n, id) => n + (data.stations[id] ? progress.score(data.stations[id]) : 0), 0), all = ids.reduce((n, id) => n + (data.stations[id]?.quiz.length ?? 0), 0)
   $('#progress').replaceChildren('방문 ', h('b', {}, `${progress.visitedCount()}/${ids.length}`), ' · 퀴즈 정답 ', h('b', {}, `${right}/${all}`))
+  $('#here').replaceChildren(h('b', {}, over ? '공정 지도' : `▾ ${current.slice(0, 2)} ${s.name}`), h('small', {}, `방문 ${progress.visitedCount()}/${ids.length} · 정답 ${right}/${all}`))
   overBtn.setAttribute('aria-pressed', over); freeBtn.setAttribute('aria-pressed', mode === 'free')
   intro.hidden = !over; walkUi.hidden = mode !== 'free'; tools.hidden = mode === 'free' || !engine
   startBtn.textContent = progress.visitedCount() ? `${current.slice(0, 2)} ${s.name}부터 이어 보기` : '투어 시작'
@@ -290,7 +304,8 @@ if (engine) {
   engine.free.boxes = Object.values(scenes).flatMap(s => Object.values(s.equipment).map(e => e.box))
     .concat(ids.map(id => { const p = bayPosition(ids.indexOf(id)); return new THREE.Box3(new THREE.Vector3(p.x - 10, 0, p.z - 7), new THREE.Vector3(p.x + 10, 5, p.z - 6.7)) }))
 }
-new ResizeObserver(() => { engine?.resize(); sizeSection() }).observe(host)
+const sizes = new ResizeObserver(() => { engine?.resize(phone.on); sizeSection() })
+sizes.observe(host); sizes.observe(sectionCanvas)
 
 // ---------------- 반복 ----------------
 let lastT = 0, broken = new Set()
@@ -305,18 +320,22 @@ function frame(now) {
     const sc = scenes[current]
     if (sc?.mod && sc.update && !broken.has(current)) { try { sc.update(f) } catch (e) { broken.add(current); report(e) } }
     if (sc?.mod) for (const e of Object.values(sc.equipment)) e.tag.el.classList.toggle('work', !!e.beats?.includes(f.beat))
-    if (mode === 'station' && !dock.hidden && !dock.classList.contains('min')) {
+    // 접혔거나 화면이 낮아 그릴 자리가 없으면 건너뛴다. 그림의 오류가 3D까지 멈추지 않게 한다.
+    const W = sectionCanvas.clientWidth, H = sectionCanvas.clientHeight
+    if (mode === 'station' && W > 60 && H > 60 && !broken.has('그림' + current)) try {
       if (hasSection) section.draw(f.beat, f.p, f.time)
       else if (inset) {
-        const W = sectionCanvas.clientWidth, H = sectionCanvas.clientHeight, r = sectionCanvas.width / (W || 1)
-        insetCtx.setTransform(r, 0, 0, r, 0, 0); insetCtx.clearRect(0, 0, W, H)
-        inset.draw(insetCtx, W, H, f)
+        // 확대 그림은 폭 420 이상을 기준으로 그렸다. 더 좁으면 글자가 잘리지 않게 통째로 줄인다.
+        const fit = Math.min(1, W / 420), r = sectionCanvas.width / W * fit
+        insetCtx.setTransform(r, 0, 0, r, 0, 0); insetCtx.clearRect(0, 0, W / fit, H / fit)
+        inset.draw(insetCtx, W / fit, H / fit, f)
       }
-    }
+    } catch (e) { broken.add('그림' + current); report(e) }
     beatEls.forEach((e, i) => {
       const k = e.parts ? e.parts.indexOf(f.beat) : -1, on = e.parts ? k >= 0 : i === (f.p > 0.5 ? 1 : 0)
       const mark = (b, v) => { if (v) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current') }
       mark(e.b, on); e.subs.forEach((b, n) => mark(b, n === k))
+      if (on) { phone.step(`${e.n ?? i + 1}${e.subs.length ? '-' + (k + 1) : ''}/${beatEls.length} ${e.t}`); phone.fill(k >= 0 ? f.p : 0) }
       e.bar.style.transform = `scaleX(${k >= 0 ? (k + f.p) / e.parts.length : 0})`
       // 화면이 작아 목록이 넘치면 목록 안에서만 움직여 현재 줄을 보인다.
       if (on && shownBeat !== i && beatList.clientHeight) {
@@ -338,7 +357,7 @@ function frame(now) {
     if (!reduced) fab.update(now / 1000)
     for (const id of ids) fab.bays[id].wall.visible = engine.camera.position.z > fab.bays[id].wall.getWorldPosition(tmp).z - 0.2
     fab.side.visible = engine.camera.position.x < fab.side.position.x - 0.2
-    engine.frame(dt)
+    if (mode === 'overview' || !phone.covered) engine.frame(dt)
   }
 }
 const tmp = new THREE.Vector3()

@@ -159,9 +159,90 @@ dialog::backdrop{background:rgba(20,36,48,.5)}
 body.overview{grid-template-columns:minmax(0,1fr) 0}
 body.overview #panel,body.overview #dock{display:none}
 @media (max-width:1000px){body{grid-template-columns:minmax(0,1fr) 330px}#dock{grid-template-columns:minmax(0,1fr) 210px}#strip section{flex:none!important}#strip li{flex:0 0 66px}#top .opt{display:none}}
-@media (max-width:720px){body,body.overview{grid-template:94px 33vh auto minmax(0,1fr) auto/minmax(0,1fr);grid-template-areas:"top" "view" "dock" "panel" "nav"}body.overview{grid-template-rows:94px minmax(0,1fr) 0 0 auto}#dock{height:auto;grid-template-columns:minmax(0,1fr)}#dock .head span{display:none}#where{bottom:auto;top:6px}.tag{font-size:12px;padding:2px 6px}#beats{display:none}#progress{display:none}#panel{border-left:0}#map .grid{grid-template-columns:1fr 1fr}#top{flex-wrap:wrap;gap:0 8px;align-content:space-evenly}.org{width:100%;border-right:0;margin:0}.org img{height:42px}.org-dept{font-size:14px}#top h1{font-size:15px}#intro{bottom:auto;top:8px;right:12px;max-width:none}#intro ul{display:none}}
 @media (max-height:700px){#dock{height:160px}#dock canvas,#beats{height:127px}#beats button{min-height:19.5px;font-size:13px;padding:1px 8px}}
 @media (max-height:560px){#dock{height:32px}#dock .body{display:none}}
+#dock .cap{display:contents}
+.tabs{flex:none}
+#stepbar{display:none}
+body:not(.phone) .ph{display:none!important}
+/* 휴대폰: phone.js가 body에 phone·wide(가로)와 data-size(split·read·big), data-vis(3d·cut)를 붙인다. */
+body.phone{grid-template:50px minmax(170px,34%) 46px minmax(0,1fr) 54px/minmax(0,1fr);grid-template-areas:"top" "view" "step" "panel" "nav"}
+body.phone[data-size=read]{grid-template:50px minmax(0,1fr) 54px/minmax(0,1fr);grid-template-areas:"top" "panel" "nav"}
+body.phone[data-size=big]{grid-template:50px minmax(0,1fr) minmax(0,38%) 46px 54px/minmax(0,1fr);grid-template-areas:"top" "view" "dock" "step" "nav"}
+body.phone.wide{grid-template:44px minmax(0,1fr) 42px/minmax(0,55fr) minmax(0,45fr);grid-template-areas:"top nav" "view panel" "step panel"}
+body.phone.wide[data-size=read]{grid-template:44px minmax(0,1fr)/minmax(0,55fr) minmax(0,45fr);grid-template-areas:"top nav" "panel panel"}
+body.phone.wide[data-size=big]{grid-template:44px minmax(0,1fr) 42px/minmax(0,55fr) minmax(0,45fr);grid-template-areas:"top nav" "view dock" "step step"}
+body.phone.overview[data-size]{grid-template:50px minmax(0,1fr) 54px/minmax(0,1fr);grid-template-areas:"top" "view" "nav"}
+body.phone.wide.overview[data-size]{grid-template:44px minmax(0,1fr)/minmax(0,55fr) minmax(0,45fr);grid-template-areas:"top nav" "view view"}
+body.phone[data-size=read]:not(.overview) :is(#view,#dock,#stepbar),body.phone[data-size=big] #panel,body.phone[data-size=split][data-vis="3d"] #dock,body.phone.overview #stepbar{display:none}
+body.phone[data-size=split][data-vis=cut]:not(.overview) #view{visibility:hidden}
+body.phone #top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;align-content:center;gap:0 8px;padding:0 10px}
+body.phone .org{display:contents}
+body.phone .org img{grid-row:1/3;height:42px;align-self:center}
+body.phone.wide .org img{height:38px}
+body.phone .org-dept{align-self:end;font-size:11.5px;line-height:16px;letter-spacing:0;color:var(--sub);overflow:hidden;text-overflow:ellipsis}
+body.phone #top h1{grid-column:2;grid-row:2;font-size:15px;line-height:20px;overflow:hidden;text-overflow:ellipsis}
+body.phone #top .btn{grid-column:3;grid-row:1/3;align-self:center;min-height:38px}
+body.phone #top .btn:not([aria-pressed]),body.phone #top .opt,body.phone #progress,body.phone #strip,body.phone #beats{display:none}
+body.phone #nav{padding:4px 8px;gap:6px;min-width:0}
+body.phone.wide #nav{border-top:0;border-bottom:1px solid var(--line);padding:2px 8px}
+body.phone #nav>.btn{min-height:44px;padding:0 12px;flex:none}
+body.phone.wide #nav>.btn{min-height:38px}
+body.phone #nav #here{flex:1;min-width:0;padding:0 8px;display:flex;flex-direction:column;justify-content:center;line-height:1.25}
+#here b,#here small{overflow:hidden;text-overflow:ellipsis}
+#here small{font-size:11.5px;font-weight:400;color:var(--sub)}
+body.phone #dock{grid-area:view;height:auto;min-height:0;grid-template:auto minmax(0,1fr)/minmax(0,1fr);border-top:0}
+body.phone[data-size=big] #dock{grid-area:dock;border-top:1px solid var(--line)}
+body.phone.wide[data-size=big] #dock{border-top:0;border-left:1px solid var(--line)}
+body.phone #dock .head{height:auto;min-height:36px;padding:3px 8px 3px 12px;line-height:1.3}
+body.phone #dock .head .btn:not(.ph){display:none}
+body.phone #dock .head .btn{margin-left:auto;min-height:34px;flex:none}
+body.phone #dock .cap{display:block}
+body.phone #dock .cap span{white-space:normal;margin-left:8px}
+body.phone #dock .body{display:block;position:relative;min-height:0}
+body.phone #dock .body+.body{display:none}
+body.phone #dock canvas{position:absolute;inset:0;height:100%}
+body.phone #stepbar{grid-area:step;display:flex;align-items:center;gap:4px;padding:0 8px;background:#fff;border-top:1px solid var(--line);min-width:0}
+#stepbar .btn{min-height:38px;min-width:38px;padding:0 8px;flex:none}
+#stepbar .seg{display:flex;flex:none;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#stepbar .seg button{border:0;background:#fff;min-height:36px;min-width:42px;padding:0 6px;font-size:14px;font-weight:600}
+#stepbar .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+#stepbar .now{flex:1;min-width:0;position:relative;height:38px;display:flex;align-items:center;justify-content:center;background:var(--acc-soft);border-radius:8px;padding:0 6px;overflow:hidden}
+#stepbar .name{font-size:13px;font-weight:700;line-height:1.2;text-align:center;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#stepbar .now i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--acc);transform-origin:0 0}
+body.phone:not([data-size=big]) #stepbar .back,body.phone[data-size=big] #stepbar .seg,body.phone[data-size=big] .bigger,body.phone.overview .bigger{display:none}
+body.phone #panel{border-left:0;border-top:1px solid var(--line)}
+body.phone.wide #panel{border-top:0}
+body.phone.wide[data-size=split] #panel{border-left:1px solid var(--line)}
+body.phone #panel header{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+body.phone .tabs{display:flex;align-items:center;border-bottom:1px solid var(--line);padding-right:8px}
+body.phone .tabs [role=tablist]{flex:1;border:0;padding:0 4px}
+body.phone [role=tab]{min-height:44px;padding:0}
+body.phone.wide [role=tab]{min-height:38px}
+#textsize{min-height:34px;padding:0 9px;font-size:13px}
+body.phone #content{padding:12px 14px 24px;font-size:16px;overscroll-behavior:contain}
+body.phone #content :is(.steps p,.ba,.eq dl,.why,fieldset label,details>*:not(summary)){font-size:15.5px}
+body.phone summary{padding:11px 2px}
+body.phone fieldset label{padding:10px}
+body.phone #content .btn{min-height:40px}
+body.phone #where{bottom:auto;top:6px;left:8px}
+body.phone .chip.loop{font-size:12px;padding:1px 8px}
+body.phone .tag{font-size:12px;padding:2px 7px}
+body.phone #tools{right:8px;bottom:8px}
+body.phone #tools button{min-height:38px;min-width:38px}
+body.phone[data-size=split] #tools button:not(.wide),body.phone.overview #tools button:not(.wide){display:none}
+body.phone .tag.st{font-size:0;padding:3px}
+body.phone .tag.st b{font-size:13px;margin:0;padding:2px 6px}
+body.phone #intro{bottom:auto;top:8px;left:8px;right:8px;max-width:none}
+body.phone.wide #intro{top:auto;bottom:8px;right:auto;max-width:calc(100% - 130px);padding:4px 10px}
+body.phone.wide #intro p{font-size:13px}
+body.phone #intro :is(ul,.btn){display:none}
+body.phone #map{padding:12px}
+body.phone #map .btn{min-height:40px}
+body.phone #map .grid{grid-template-columns:1fr 1fr}
+body.phone.wide #map .grid{grid-template-columns:repeat(4,1fr)}
+body.phone #map .grid b+small{display:none}
+body.phone #map footer{flex-wrap:wrap}
 @media (prefers-reduced-motion:no-preference){.btn,.tag,[role=tab]{transition:background .15s,border-color .15s}}
 </style>
 </head>

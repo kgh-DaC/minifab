@@ -75,15 +75,18 @@ export function createEngine(host, labelHost, { reduced }) {
     controls.enabled = false
   }
 
-  const resize = () => {
+  /** refit: 화면 모양이 크게 바뀌면(휴대폰 돌리기, 그림 크게 보기) 돌려 본 시점이라도 다시 맞춘다. */
+  const resize = refit => {
     const w = host.clientWidth, h = host.clientHeight
     if (!w || !h) return
+    const turned = refit && Math.abs(Math.log(w / h / camera.aspect)) > 0.15
+    for (const l of labels) l.w = 0
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
     if (view && !free.on) {
       // 사용자가 시점을 바꾸지 않았다면 새 화면 비율에 다시 맞춘다.
-      const still = home && camera.position.distanceTo(home.pos) < 0.3
+      const still = turned || home && camera.position.distanceTo(home.pos) < 0.3
       if (still || tween) look(view, { instant: !tween, area: bound }); else home = poseOf(view)
     }
   }

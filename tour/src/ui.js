@@ -33,12 +33,12 @@ export function createPanel(data, act) {
     const n = (TABS.findIndex(t => t[0] === tab) + d + 4) % 4
     show(TABS[n][0]); tabs[n].focus()
   } }, tabs)
-  root.append(head, list, content)
+  root.append(head, h('div', { cls: 'tabs' }, list, act.textBtn), content)
   let id, tab = 'process', sel = null, stepEls = [], stepNow = -1
 
   const views = {
     process(s) {
-      stepEls = s.steps.map((st, i) => h('li', {}, h('button', { onclick: () => act.step(i), title: '이 단계 보기' }, `${i + 1}. ${st.title}`), h('p', {}, st.detail)))
+      stepEls = s.steps.map((st, i) => h('li', {}, h('button', { onclick: () => { act.step(i); stepEls[i].scrollIntoView({ block: 'nearest' }) }, title: '이 단계 보기' }, `${i + 1}. ${st.title}`), h('p', {}, st.detail)))
       return [
         h('p', { cls: 'hook' }, s.hook), h('p', {}, s.purpose),
         fold('가이드 해설', [h('p', {}, s.narration)]),
@@ -91,6 +91,7 @@ export function createPanel(data, act) {
   }
   const render = () => {
     const s = data.stations[id], meta = data.map.stations.find(m => m.id === id)
+    act.tab(tab)
     stepEls = []; stepNow = -1
     head.replaceChildren(h('small', {}, `${ZONES[meta.stage].name} 구역 · ${num(id)}`), h('h2', {}, meta.name))
     tabs.forEach((t, i) => { const on = TABS[i][0] === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1 })
@@ -119,7 +120,7 @@ export function createNav(data, act) {
     h('h3', {}, ZONES[g[0].stage].name, g.some(s => s.loop) && h('span', {}, `↻ ${num(g.find(s => s.loop).id)}~${num(g.findLast(s => s.loop).id)} 층마다 골라 반복`)),
     h('ol', {}, g.map(s => h('li', { cls: s.loop ? 'loop' : '' }, btns[s.id] = h('button', { title: s.name, onclick: () => act.go(s.id) })))))))
   const prev = h('button', { cls: 'btn', onclick: act.prev }, '← 이전'), next = h('button', { cls: 'btn primary', onclick: act.next }, '다음 →')
-  $('#nav').append(prev, strip, next)
+  $('#nav').append(prev, strip, h('button', { id: 'here', cls: 'btn ph', onclick: act.map }), next)
   return (current, overview) => {
     const i = list.findIndex(s => s.id === current)
     prev.disabled = overview || i === 0

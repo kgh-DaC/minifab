@@ -16,7 +16,7 @@ export default {
     draw(c, W, H, { beat, p, time }) {
       const before = beat ? DUST[beat - 1] : 1, k = beat === 4 ? Math.min(1, Math.max(0, (p - 0.3) / 0.42)) : Math.min(1, p / 0.6)
       const now = before + (DUST[beat] - before) * k, blow = beat === 4 && p > 0.3 && p < 0.74
-      const r = H / 2 - 7, cx = r + 14, cy = H / 2
+      const r = Math.min(H / 2 - 7, Math.max(40, (W - 268) / 2)), cx = r + 14, cy = H / 2
       c.save()
       c.beginPath(); c.arc(cx, cy, r, 0, 7); c.clip()
       const suit = beat > 2 || (beat === 2 && p > 0.45)
